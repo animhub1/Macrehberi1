@@ -2759,5 +2759,102 @@ function plRender(v){const j=PL.d,top=v.scrollTop,tcs=j.primaryTeam&&j.primaryTe
  },{passive:true});
 })();
 </script>
+<script>
+/* ===== Adres tabanlı yönlendirme: her sayfanın kendi adresi var, geri tuşu siteden çıkarmaz =====
+   #/maclar  #/kanallar  #/lig/<lig>[/<sekme>]  #/mac/<tarih>/<id>[/<sekme>]
+   #/takim/<id>[/<sekme>]  #/takim-ad/<ad>  #/oyuncu/<id>  #/ayarlar  #/tema            */
+(function(){
+ var enc=encodeURIComponent,ROUTING=false,busy=false,started=false,depth=0,lastY=0,PLID=null,PND=null,pndT=0,tried={},T0=document.title;
+ var _render=render,_plOpen=plOpen,_plClick=plClick;
+ try{history.scrollRestoration="manual"}catch(e){}
+ function dstr(d){return new Date(d*864e5).toISOString().slice(0,10)}
+ function dnum(s){var t=Date.parse(s+"T00:00:00Z");return isNaN(t)?null:Math.round(t/864e5)}
+ function dec(s){try{return decodeURIComponent(s)}catch(e){return s}}
+ function build(){
+  if(PLID!=null&&document.getElementById("plv"))return "#/oyuncu/"+enc(PLID);
+  switch(page){
+   case "mc":{var m=M.find(function(x){return x.id===cur});if(!m)return "#/maclar";var t=TAB[cur];return "#/mac/"+dstr(m.d)+"/"+enc(cur)+(t&&t!=="ev"?"/"+enc(t):"")}
+   case "tm":if(tmid!=null)return "#/takim/"+enc(tmid)+(tmt&&tmt!=="ov"?"/"+enc(tmt):"");if(tmn)return "#/takim-ad/"+enc(tmn);return "#/lig/"+enc(lgv);
+   case "lig":return "#/lig/"+enc(lgv)+(lgt&&lgt!=="ov"?"/"+enc(lgt):"");
+   case "kanal":return "#/kanallar";
+   case "ayar":return "#/ayarlar";
+   case "tema":return "#/tema";
+   default:return "#/maclar";
+  }
+ }
+ function key(h){var p=h.split("/"),n={mac:4,takim:3,lig:3}[p[1]];return n?p.slice(0,n).join("/"):h}
+ function setTitle(){var t=T0;try{
+  if(PLID!=null&&document.getElementById("plv"))t="Oyuncu profili · "+T0;
+  else if(page==="mc"){var m=M.find(function(x){return x.id===cur});if(m)t=m.h+" - "+m.a+" · "+T0}
+  else if(page==="lig")t="Ligler · "+T0;else if(page==="kanal")t="Kanallar · "+T0;else if(page==="tm")t="Takım · "+T0;
+  document.title=t}catch(e){}}
+ function sync(forceReplace){
+  if(ROUTING)return;
+  var h=build();
+  if(h!==location.hash){
+   try{
+    if(!started||forceReplace||key(h)===key(location.hash))history.replaceState({n:depth,y:0},"",h);
+    else{history.replaceState({n:depth,y:lastY},"");depth++;history.pushState({n:depth,y:0},"",h)}
+   }catch(e){}
+  }
+  setTitle();
+ }
+ function apply(h){
+  var p=h.replace(/^#\/?/,"").split("/").map(dec),pl=document.getElementById("plv"),ok=true;
+  if(p[0]!=="oyuncu"&&pl){pl.remove();document.body.style.overflow="";PLID=null}
+  ROUTING=true;
+  try{
+   switch(p[0]){
+    case "oyuncu":if(p[1]&&(!pl||String(PLID)!==p[1])){PLID=p[1];_plOpen(p[1])}break;
+    case "kanallar":page="kanal";q="";render();break;
+    case "ayarlar":page="ayar";q="";render();break;
+    case "tema":page="tema";q="";render();break;
+    case "lig":{var nl=p[1]||lgv;if(nl!==lgv){lgv=nl;lgSn=null;lgRd=null;lgTeam="";lgTb="all";lgTrN=40}lgt=p[2]||"ov";page="lig";q="";loadLg();render();break}
+    case "takim":openTeam(+p[1]||p[1]);if(p[2]){tmt=p[2];render()}break;
+    case "takim-ad":openTeamN(p[1]);break;
+    case "mac":{
+     var id=p[2],tab=p[3],m=M.find(function(x){return x.id===id});
+     if(!m){var d=dnum(p[1]);page="mac";if(d!=null&&!tried[d]){tried[d]=1;day=d;Promise.resolve(apiDay(d)).then(function(){try{render()}catch(e){}})}else render();ok=false;break}
+     if(m.d!=null)day=m.d;openMatch(id);if(tab&&tab!=="ev"){TAB[id]=tab;loadTab(m,tab)}render();break}
+    default:page="mac";q="";render();
+   }
+  }catch(e){console.error(e)}finally{ROUTING=false}
+  return ok;
+ }
+ render=function(){
+  var r=_render.apply(this,arguments);
+  if(!busy){busy=true;try{
+   if(PND){
+    if(Date.now()-pndT>15000){PND=null;sync(true)}
+    else if(apply(PND)){PND=null;sync()}
+    /* veri henüz gelmediyse adresi koru, bekle */
+   }else sync();
+  }catch(e){}finally{busy=false}}
+  return r};
+ plOpen=function(id){PLID=id;_plOpen.apply(this,arguments);sync()};
+ plClick=function(e){var r=_plClick.apply(this,arguments);if(PLID!=null&&!document.getElementById("plv")){PLID=null;sync(true)}return r};
+ addEventListener("popstate",function(e){
+  var st=e.state||{};depth=st.n||0;PND=null;
+  var h=location.hash||"#/maclar";
+  if(!apply(h)){PND=h;pndT=Date.now()}
+  var y=st.y||0;requestAnimationFrame(function(){scrollTo(0,y)});
+ });
+ addEventListener("scroll",function(){lastY=scrollY},{passive:true});
+ /* uygulama içi "Geri" butonları: geçmişte uygulama içi adım varsa tarayıcı geri tuşu gibi çalışır */
+ document.addEventListener("click",function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  var a=t.closest("a.brand");
+  if(a){e.preventDefault();e.stopImmediatePropagation();var pl=document.getElementById("plv");if(pl){pl.remove();document.body.style.overflow="";PLID=null}page="mac";q="";scrollTo(0,0);render();return}
+  var b=t.closest(".bk");
+  if(b&&depth>0&&(b.hasAttribute("data-x")||b.hasAttribute("data-p"))){e.preventDefault();e.stopImmediatePropagation();history.back()}
+ },true);
+ /* açılışta adres varsa o sayfayı aç (paylaşılan link) */
+ var h0=location.hash;
+ if(/^#\/(?!maclar)/.test(h0)){if(!apply(h0)){PND=h0;pndT=Date.now()}}
+ started=true;
+ try{if(PND)history.replaceState({n:0,y:0},"");else history.replaceState({n:0,y:0},"",build())}catch(e){}
+ setTitle();
+})();
+</script>
 </body>
 </html>
