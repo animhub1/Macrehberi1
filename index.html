@@ -1820,41 +1820,55 @@ function cdTick(){document.querySelectorAll(".cd[data-ko]").forEach(c=>{const r=
 function mHead(m,s,sc){const d=dlab(m.d),r=m.ko-Date.now();
  const st=s.k==="live"?`<small><span class="live lvm" data-ko="${m.ko}" data-l="${esc(s.l)}">● CANLI ${s.l}</span></small>`:s.k==="end"?"<small>Maç bitti</small>":cdHtml(m.ko);
  return `<div class="mh"><div class="lgn" style="display:block;text-align:center">${lgl(m.lg)}${LGN[m.lg]} · ${d[0]} ${d[1]} · ${m.tm} <button class="fav ${favs.has(m.id)?"on":""}" data-f="${m.id}">${favs.has(m.id)?"★":"☆"}</button></div><div class="big"><div ${tmA(m.hi,m.h)}>${crest(m.h)}${m.h}</div><div><div class="sc">${sc?'<span class="sd">'+m.s[0]+'</span> - <span class="sd">'+m.s[1]+'</span>':"vs"}</div>${st}</div><div ${tmA(m.ai,m.a)}>${crest(m.a)}${m.a}</div></div></div>`}
-function momBlock(m){if(!API.key||!m.fid)return"";if(stat(m,Date.now()).k==="up")return"";const d=DD[m.id+"|ev"];
- const head=`<div class="mh2"><b style="margin:0 auto">Momentum</b></div>`;
- if(!d)return"";if(d.st==="load")return `<div class="mom">${head}${skl()}</div>`;
- if(d.st==="err")return"";
- const r=d.r||[],sd=DD[m.id+"|st"],S=sd&&sd.r&&sd.r.length>1?sd.r:null,nv=v=>parseFloat(String(v==null?0:v))||0;
- const N=Math.min(125,Math.max(90,...r.map(e=>(e.time.elapsed||0)+1),...(r.mom||[]).map(p=>Math.ceil(p.minute)+1))),H=new Array(N+1).fill(0),A=new Array(N+1).fill(0),mk=[];
- let bias=0;
- if(S){const th=S.find(x=>x.team.id===m.hi)||S[0],ta=S.find(x=>x.team.id===m.ai)||S[1],g=(t,k)=>{const o=t.statistics.find(z=>z.type===k);return o?nv(o.value):0},sc=t=>g(t,"Shots on Goal")*3+g(t,"Total Shots")+g(t,"Corner Kicks")*1.5+g(t,"Ball Possession")/10,a=sc(th),b=sc(ta);if(a+b>0)bias=(a-b)/(a+b)}
- for(let i=0;i<=N;i++){if(bias>0)H[i]+=bias*1.8;else A[i]+=-bias*1.8}
- const EV=new Array(N+1).fill(0),add=(arr,t,w,pre,post)=>{for(let i=0;i<=N;i++){const x=(i-t)/(i<t?pre:post),gv=Math.exp(-x*x/2);arr[i]+=w*gv;EV[i]+=Math.abs(w)*gv}};
- r.forEach(e=>{const t=Math.min(N,e.time.elapsed||0),home=e.team&&e.team.id===m.hi,dt=e.detail||"",ty=e.type;
-  if(ty==="Goal"){let side=home;if(dt==="Own Goal")side=!home;if(dt==="Missed Penalty"){add(home?H:A,t,3,3,2);mk.push([t,home,"x"])}else{add(side?H:A,t,6.5,6,3);mk.push([t,side,"g"])}}
-  else if(ty==="Card"){const red=/Red/.test(dt);add(home?A:H,t,red?3.2:.7,red?8:3,red?10:3);mk.push([t,home,red?"r":"y"])}
-  else if(ty==="subst"){add(home?H:A,t,.7,3,4)}});
- const RM=r.mom&&r.mom.length>10?r.mom:null;if(RM){H.fill(0);A.fill(0);RM.forEach(p=>{const i=Math.round(p.minute);if(i>=0&&i<=N){const v=p.value/10;if(v>0)H[i]=Math.max(H[i],v);else A[i]=Math.max(A[i],-v)}})}
- const raw=H.map((v,i)=>v-A[i]);
-  if(!RM){/* olay olmayan dakikalarda 3-4 dk'lık yukarı-aşağı dalgalanma (maça özgü, sabit) */
-   const sS=stat(m,Date.now()),lim=sS.k==="live"?(FX[m.id]&&FX[m.id].el!=null?FX[m.id].el:sS.l==="DA"?45:(parseInt(sS.l)||0)):N;
-   let sd=0;for(const ch of String(m.id))sd=(sd*31+ch.charCodeAt(0))>>>0;const rnd=()=>{sd=(sd+0x6D2B79F5)>>>0;let t=sd;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
-   let p0=0,sg=rnd()<.5?1:-1;while(p0<=N){const len=3+(rnd()<.5?0:1),am=1.4+rnd()*1.2;for(let j=0;j<len&&p0+j<=N;j++){const i=p0+j;if(i>lim)continue;const q=Math.max(0,1-EV[i]/2.5);raw[i]+=sg*am*Math.sin(Math.PI*(j+.5)/len)*q}p0+=len;sg=-sg}}
-  let n=raw.slice();for(let p=0;p<3;p++)n=n.map((v,i)=>(n[Math.max(0,i-1)]+v*2+n[Math.min(N,i+1)])/4);
- const mx=Math.max(5,...n.map(Math.abs)),k=66/mx,st=600/N,MID=92,u="mc"+String(m.id).replace(/\W/g,"");
- const pts=n.map((v,i)=>[i*st,MID-v*k]);let dd=`M0,${MID} L0,${pts[0][1].toFixed(1)}`;
- for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];dd+=` Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${((p[0]+q[0])/2).toFixed(1)},${((p[1]+q[1])/2).toFixed(1)}`}
- const line=dd.replace(`M0,${MID} L0,`,"M0,"),area=dd+` L600,${pts[N][1].toFixed(1)} L600,${MID} Z`;
- let g=`<defs><linearGradient id="${u}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".95"/><stop offset="1" stop-color="var(--ac)" stop-opacity=".12"/></linearGradient><linearGradient id="${u}b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b82f6" stop-opacity=".95"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".12"/></linearGradient><clipPath id="${u}t"><rect x="0" y="0" width="600" height="${MID}"/></clipPath><clipPath id="${u}u"><rect x="0" y="${MID}" width="600" height="${190-MID}"/></clipPath><clipPath id="${u}r"><rect class="rv" x="0" y="0" width="600" height="190"/></clipPath></defs>`;
- {const hx=45*st,lb=(x,a,t)=>`<text x="${x}" y="190" font-size="12" font-weight="800" fill="var(--tx)" text-anchor="${a}">${t}</text>`;g+=`<line x1="${hx}" y1="26" x2="${hx}" y2="172" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/><use href="#ic-ball" x="${hx-6.5}" y="2" width="13" height="13"/><line x1="0" y1="186" x2="600" y2="186" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round" opacity=".7"/><rect x="-6" y="176" width="26" height="16" fill="var(--card)"/><rect x="${hx-14}" y="176" width="28" height="16" fill="var(--card)"/><rect x="574" y="176" width="32" height="16" fill="var(--card)"/>`+lb(0,"start","0'")+lb(hx,"middle","İY")+lb(600,"end","MS")}
- g+=`<line x1="0" y1="${MID}" x2="600" y2="${MID}" stroke="var(--mut)" stroke-opacity=".45"/><g clip-path="url(#${u}r)"><g clip-path="url(#${u}t)"><path d="${area}" fill="var(--ac)"/></g><g clip-path="url(#${u}u)"><path d="${area}" fill="#3b82f6"/></g><path d="${line}" fill="none" stroke="none"/></g>`;
- mk.forEach(([t,sd,ty])=>{const x=t*st,y=sd?14:170,dl=(.25+t/90*1.1).toFixed(2);
-  const ic=ty==="g"?`<circle r="8" fill="var(--card)" stroke="${sd?"var(--ac)":"#3b82f6"}" stroke-width="1.5"/><use href="#ic-ball" x="-5" y="-5" width="10" height="10"/>`:ty==="x"?`<circle r="7" fill="var(--card)" stroke="var(--mut)"/><use href="#ic-close" x="-3.5" y="-3.5" width="7" height="7" style="color:var(--mut)"/>`:`<rect x="-4" y="-6" width="8" height="12" rx="1.5" fill="${ty==="r"?"#dc2626":"#facc15"}"/>`;
+const MOMS={};
+function momBlock(m){
+ if(!API.key||!m.fid)return "";
+ const sS=stat(m,Date.now());if(sS.k==="up")return "";
+ const d=DD[m.id+"|ev"];
+ const head='<div class="mh2"><b style="margin:0 auto">Momentum</b></div>';
+ if(!d)return "";
+ if(d.st==="load")return `<div class="mom">${head}${skl()}</div>`;
+ if(d.st==="err")return "";
+ const r=d.r||[],nv=v=>parseFloat(String(v==null?0:v))||0;
+ /* ---- 1) Veri: resmi momentum noktaları (dakika, değer). Hiçbiri atlanmaz, yuvarlanmaz, yumuşatılmaz. ---- */
+ let pts=null,real=false;
+ if(Array.isArray(r.mom)&&r.mom.length>=3){
+  pts=r.mom.map(p=>[+p.minute,+p.value]).filter(p=>isFinite(p[0])&&isFinite(p[1])&&p[0]>=0).sort((a,b)=>a[0]-b[0]);
+  real=pts.length>=3}
+ let N=Math.min(130,Math.max(90,...r.map(e=>(e.time.elapsed||0)+1)));
+ if(real)N=Math.min(130,Math.max(90,Math.ceil(pts[pts.length-1][0])));
+ /* ---- 2) Resmi momentum verisi yoksa bölüm hiç gösterilmez (tahmin çizilmez) ---- */
+ if(!real)return "";
+ /* ---- 3) Ölçek: tüm veri yukarı/aşağı tam sığar ---- */
+ const MID=92,AMP=74,st=600/N,u="mc"+String(m.id).replace(/\W/g,"");
+ let peak=0,tH=0,tA=0;
+ pts.forEach(p=>{const a=Math.abs(p[1]);if(a>peak)peak=a;if(p[1]>0)tH+=p[1];else tA-=p[1]});
+ const k=AMP/Math.max(peak,25),X=t=>Math.min(N,t)*st,Y=v=>MID-v*k;
+ MOMS[m.id]={pts:pts,peak:peak};
+ /* ---- 4) Çizgi + alan: her nokta düz çizgiyle birleştirilir ---- */
+ let line="";pts.forEach((p,i)=>{line+=(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)+" "});
+ const x0=X(pts[0][0]).toFixed(1),x1=X(pts[pts.length-1][0]).toFixed(1),area=`M${x0},${MID} `+line.replace(/^M/,"L")+`L${x1},${MID} Z`;
+ let g=`<defs><linearGradient id="${u}a" gradientUnits="userSpaceOnUse" x1="0" y1="${MID-AMP}" x2="0" y2="${MID}"><stop offset="0" stop-color="var(--ac)" stop-opacity=".95"/><stop offset="1" stop-color="var(--ac)" stop-opacity=".16"/></linearGradient><linearGradient id="${u}b" gradientUnits="userSpaceOnUse" x1="0" y1="${MID+AMP}" x2="0" y2="${MID}"><stop offset="0" stop-color="#3b82f6" stop-opacity=".95"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".16"/></linearGradient><clipPath id="${u}t"><rect x="0" y="0" width="600" height="${MID}"/></clipPath><clipPath id="${u}u"><rect x="0" y="${MID}" width="600" height="${190-MID}"/></clipPath><clipPath id="${u}r"><rect class="rv" x="0" y="0" width="600" height="190"/></clipPath></defs>`;
+ {const hx=45*st,lb=(x,a,t)=>`<text x="${x}" y="190" font-size="12" font-weight="800" fill="var(--tx)" text-anchor="${a}">${t}</text>`;
+  g+=`<line x1="${hx}" y1="26" x2="${hx}" y2="172" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/><use href="#ic-ball" x="${hx-6.5}" y="2" width="13" height="13"/><line x1="0" y1="186" x2="600" y2="186" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round" opacity=".7"/><rect x="-6" y="176" width="26" height="16" fill="var(--card)"/><rect x="${hx-14}" y="176" width="28" height="16" fill="var(--card)"/><rect x="574" y="176" width="32" height="16" fill="var(--card)"/>`+lb(0,"start","0'")+lb(hx,"middle","İY")+lb(600,"end","MS")}
+ g+=`<line x1="0" y1="${MID-AMP/2}" x2="600" y2="${MID-AMP/2}" stroke="var(--mut)" stroke-opacity=".14" stroke-dasharray="3 5"/><line x1="0" y1="${MID+AMP/2}" x2="600" y2="${MID+AMP/2}" stroke="var(--mut)" stroke-opacity=".14" stroke-dasharray="3 5"/><line x1="0" y1="${MID}" x2="600" y2="${MID}" stroke="var(--mut)" stroke-opacity=".45"/>`;
+ g+=`<g clip-path="url(#${u}r)"><g clip-path="url(#${u}t)"><path d="${area}" fill="url(#${u}a)"/><path d="${line}" fill="none" stroke="var(--ac)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><g clip-path="url(#${u}u)"><path d="${area}" fill="url(#${u}b)"/><path d="${line}" fill="none" stroke="#3b82f6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g></g>`;
+ /* ---- 5) Olay işaretleri: gol, kaçan penaltı, kartlar ---- */
+ r.forEach(e=>{const t=Math.min(N,e.time.elapsed||0),home=e.team&&e.team.id===m.hi,dt=e.detail||"",ty=e.type;let mk=null;
+  if(ty==="Goal"){if(dt==="Missed Penalty")mk=[home,"x"];else mk=[dt==="Own Goal"?!home:home,"g"]}
+  else if(ty==="Card"){mk=[home,/Red/.test(dt)?"r":"y"]}
+  if(!mk)return;
+  const sd=mk[0],tp=mk[1],x=X(t),y=sd?14:170,dl=(.25+t/90*1.1).toFixed(2);
+  const ic=tp==="g"?`<circle r="8" fill="var(--card)" stroke="${sd?"var(--ac)":"#3b82f6"}" stroke-width="1.5"/><use href="#ic-ball" x="-5" y="-5" width="10" height="10"/>`:tp==="x"?`<circle r="7" fill="var(--card)" stroke="var(--mut)"/><use href="#ic-close" x="-3.5" y="-3.5" width="7" height="7" style="color:var(--mut)"/>`:`<rect x="-4" y="-6" width="8" height="12" rx="1.5" fill="${tp==="r"?"#dc2626":"#facc15"}"/>`;
   g+=`<g transform="translate(${x.toFixed(1)},${y})"><g class="mk" style="--d:${dl}s">${ic}</g></g>`});
- let tH=0,tA=0;for(let i=0;i<=N;i++){tH+=H[i];tA+=A[i]}const hp=tH+tA?Math.round(tH/(tH+tA)*100):50;
- let per="";for(let p=0;p<6;p++){let a=0,b=0;for(let i=p*15;i<(p+1)*15&&i<=N;i++){a+=H[i];b+=A[i]}const sh=a+b>0.01?a/(a+b)*100:50,ld=Math.abs(sh-50)>8?(sh>50?"var(--ac)":"#3b82f6"):"var(--mut)";
+ /* ---- 6) Özet: genel baskı yüzdesi ve 15 dakikalık dilimler ---- */
+ const hp=tH+tA?Math.round(tH/(tH+tA)*100):50;
+ const ph=new Array(6).fill(0),pa=new Array(6).fill(0);
+ pts.forEach(p=>{const b=Math.min(5,Math.floor(p[0]/15));if(p[1]>0)ph[b]+=p[1];else pa[b]-=p[1]});
+ let per="";for(let p=0;p<6;p++){const a=ph[p],b=pa[p],sh=a+b>0.01?a/(a+b)*100:50,ld=Math.abs(sh-50)>8?(sh>50?"var(--ac)":"#3b82f6"):"var(--mut)";
   per+=`<div><span style="color:${ld}">${p*15}–${p===5?"90+":(p+1)*15}'</span><div class="pb"><i style="width:${sh}%;background:var(--ac);--d:${p*80}ms"></i><i style="width:${100-sh}%;background:#3b82f6;--d:${p*80}ms"></i></div></div>`}
- return `<div class="mom">${head}<div class="mleg"><span><i style="background:var(--ac)"></i>${esc(m.h)} <b style="color:var(--ac)">%${hp}</b></span><span><b style="color:#3b82f6">%${100-hp}</b> ${esc(m.a)}<i style="background:#3b82f6;margin:0 0 0 6px"></i></span></div><div class="scr">👆 Dakikayı görmek için grafikte gezin</div><svg class="scb" data-sm="${m.id}" data-dn="${N}" viewBox="0 0 600 192" width="100%" style="display:block;overflow:visible">${g}<line class="cur" y1="0" y2="176" stroke="var(--tx)" stroke-opacity=".55" visibility="hidden"/></svg><div class="per">${per}</div><div class="note" style="margin-top:8px">${RM?"Dakika dakika momentum verisi;":"Gol, kart, oyuncu değişikliği ve maç istatistiklerinden türetilen tahmini akış (olay olmayan dakikalarda her 3-4 dakikada bir yukarı-aşağı dalgalanır);"} çizgi yukarı ev sahibi, aşağı deplasman baskısını gösterir. ${RM?"":" Resmi anlık baskı verisi değildir."}${r.length?"":" Henüz olay yok."}</div></div>`}
+ const note="Dakika dakika momentum verisi, hiçbir nokta atlanmadan ve yumuşatılmadan gösterilir; çizgi yukarı ev sahibi, aşağı deplasman baskısını gösterir.";
+ return `<div class="mom">${head}<div class="mleg"><span><i style="background:var(--ac)"></i>${esc(m.h)} <b style="color:var(--ac)">%${hp}</b></span><span><b style="color:#3b82f6">%${100-hp}</b> ${esc(m.a)}<i style="background:#3b82f6;margin:0 0 0 6px"></i></span></div><div class="scr">👆 Dakikayı görmek için grafikte gezin</div><svg class="scb" data-sm="${m.id}" data-dn="${N}" viewBox="0 0 600 192" width="100%" style="display:block;overflow:visible">${g}<line class="cur" y1="0" y2="176" stroke="var(--tx)" stroke-opacity=".55" visibility="hidden"/></svg><div class="per">${per}</div><div class="note" style="margin-top:8px">${note}</div></div>`}
 /* ===== Maç sayfası eklentileri: gol animasyonu, kazanma olasılığı, maçın adamı, oyuncu detayı ===== */
 function pData(m){const d=DD[m.id+"|pl"],o={};if(d&&d.r)d.r.forEach(t=>(t.players||[]).forEach(p=>{o[p.player.id]={id:p.player.id,n:p.player.name,tid:t.team&&t.team.id,s:(p.statistics||[])[0]||{}}}));return o}
 const phUrl=id=>`https://images.fotmob.com/image_resources/playerimages/${id}.png`;
@@ -1880,8 +1894,8 @@ function scrub(e){const s=e.target.closest&&e.target.closest("svg.scb");if(!s)re
  ln.setAttribute("x1",x);ln.setAttribute("x2",x);ln.setAttribute("visibility","visible");let gh=0,ga=0,ev=[];
  d.r.forEach(v=>{const el=v.time.elapsed||0,h=v.team&&v.team.id===m.hi,go=v.type==="Goal"&&v.detail!=="Missed Penalty";if(go&&el<=t){(v.detail==="Own Goal"?!h:h)?gh++:ga++}
   if(Math.abs(el-t)<=2&&(go||v.type==="Card"))ev.push(`${go?"⚽":/Red/.test(v.detail||"")?"🟥":"🟨"} ${el}' ${esc(v.player&&v.player.name)}`)});
- const W=s.dataset.w&&WS[m.id],P=W&&W[Math.min(t,W.length-1)];
- s.parentNode.querySelector(".scr").innerHTML=`<b>${t}'</b> · ${esc(m.h)} <b>${gh}-${ga}</b> ${esc(m.a)}${P?` · %${Math.round(P[0]*100)} / %${Math.round(P[1]*100)} / %${Math.round(P[2]*100)}`:""}${ev.length?`<div>${ev.join(" · ")}</div>`:""}`}
+ const W=s.dataset.w&&WS[m.id],P=W&&W[Math.min(t,W.length-1)];let mv="";{const MP=MOMS[m.id];if(MP&&MP.pts.length){let b=null,bd=1e9;MP.pts.forEach(p=>{const dd=Math.abs(p[0]-t);if(dd<bd){bd=dd;b=p}});if(b&&bd<=1.5&&b[1])mv=` · Baskı: <b>${esc(b[1]>0?m.h:m.a)}</b> ${b[1]>0?"▲":"▼"}`}}
+ s.parentNode.querySelector(".scr").innerHTML=`<b>${t}'</b> · ${esc(m.h)} <b>${gh}-${ga}</b> ${esc(m.a)}${P?` · %${Math.round(P[0]*100)} / %${Math.round(P[1]*100)} / %${Math.round(P[2]*100)}`:""}${mv}${ev.length?`<div>${ev.join(" · ")}</div>`:""}`}
 ["pointerdown","pointermove"].forEach(n=>document.addEventListener(n,scrub));
 
 function pst(m,id){const P=pData(m)[id];if(!P)return null;const s=P.s,g=s.games||{},sh=s.shots||{},pa=s.passes||{},go=s.goals||{},n=v=>+v||0,ac=n(pa.accuracy);
