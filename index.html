@@ -1741,10 +1741,10 @@ function mSir(){(function(a,b,c,d,e,f,g,h,i){a[e]||(i=a[e]=function(){(a[e].q=a[
 function mTrack(m,n){n=n||0;if(!m.fid||!FM.url)return;
  fmMatch(m.fid,6e4).then(j=>{if(app.dataset.mc!==m.id||page!=="mc")return;const b=$("#mtrk");if(!b||b.firstChild)return;
   let u=null;try{u=new URL(j.content.superlive.superLiveUrl)}catch(e){}
-  if(u&&u.hostname==="pub.fotmob.com"){const sr=(u.searchParams.get("srmatchid")||"").replace("sr:match:","");
-   if(/^\d+$/.test(sr)){mSir();const d=document.createElement("div");b.appendChild(d);SIR("addWidget",d,"match.lmt",{matchId:+sr})}
+  if(u&&u.hostname==="pub.fotmob.com"){const orig=u.href,lk=()=>{const a=document.createElement("a");a.className="bk";a.href=orig;a.target="_blank";a.rel="noopener";a.style.cssText="margin:8px 0 0;font-size:12px;padding:7px 12px";a.innerHTML="<span>↗ Görsel anlatımı yeni sekmede aç</span>";b.appendChild(a)},sr=(u.searchParams.get("srmatchid")||"").replace("sr:match:","");
+   if(/^\d+$/.test(sr)){mSir();const d=document.createElement("div");b.appendChild(d);SIR("addWidget",d,"match.lmt",{matchId:+sr});lk()}
    else{u.searchParams.set("a","false");u.searchParams.set("dark",document.documentElement.dataset.theme==="light"?"false":"true");u.searchParams.set("hl","tr");u.searchParams.set("gdpr","0");
-    const f=document.createElement("iframe");f.src=u.href;f.title="Canlı takip";f.loading="lazy";b.appendChild(f)}}
+    const f=document.createElement("iframe");f.src=u.href;f.title="Canlı takip";f.loading="lazy";b.appendChild(f);lk()}}
   else if(n<5)setTimeout(()=>mTrack(m,n+1),6e4)}).catch(()=>{if(n<5)setTimeout(()=>mTrack(m,n+1),6e4)})}
 const MTV={};
 function mTab(m,t){MTV[m.id]=t;const live=t==="live";
