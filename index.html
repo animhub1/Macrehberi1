@@ -1300,7 +1300,7 @@ header{z-index:60!important}
 .tlr.a .pl{justify-content:flex-end}
 /* ===== Maç başlığı: belirgin lig/hafta, teknik direktör kartı, golcü çipleri ===== */
 .mh .mhlg{flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin-bottom:6px}
-.mhl{display:inline-flex;align-items:center;gap:6px;font-size:17px;font-weight:800;color:var(--tx);letter-spacing:-.01em}
+.mxl{display:inline-flex;align-items:center;gap:6px;font-size:17px;font-weight:800;color:var(--tx);letter-spacing:-.01em}
 .mhr{font-size:15px;font-weight:800;padding:4px 14px;border-radius:99px;background:var(--ac);color:#fff;box-shadow:0 2px 10px color-mix(in srgb,var(--ac) 40%,transparent)}
 .mhd{font-size:13px;font-weight:600;color:var(--mut)}
 .mhcr{margin-top:10px;align-items:stretch}
@@ -1984,7 +1984,7 @@ function mScorers(m){const d=DD[m.id+"|ev"];
  const a=side(true),b=side(false);return a||b?`<div class="mhgt"><span>⚽ Goller</span></div><div class="mhs mhsc"><div>${a}</div><i></i><div>${b}</div></div>`:""}
 function mHead(m,s,sc){const d=dlab(m.d),r=m.ko-Date.now();
  const st=s.k==="live"?`<small><span class="live lvm" data-ko="${m.ko}" data-l="${esc(s.l)}">● CANLI ${s.l}</span></small>`:s.k==="end"?"<small>Maç bitti</small>":cdHtml(m.ko);
- return `<div class="mh"><div class="lgn mhlg" style="display:flex;text-align:center"><span class="mhl">${lgl(m.lg)}${LGN[m.lg]}</span>${(()=>{const q=fmRound(m);return q?`<span class="mhr">${esc(q)}</span>`:""})()}<span class="mhd">${d[0]} ${d[1]} · ${m.tm}</span> <button class="fav ${favs.has(m.id)?"on":""}" data-f="${m.id}">${favs.has(m.id)?"★":"☆"}</button></div><div class="big"><div ${tmA(m.hi,m.h)}>${crest(m.h)}${m.h}</div><div><div class="sc">${sc?'<span class="sd">'+m.s[0]+'</span> - <span class="sd">'+m.s[1]+'</span>':"vs"}</div>${st}</div><div ${tmA(m.ai,m.a)}>${crest(m.a)}${m.a}</div></div>${mCoaches(m)}${mScorers(m)}</div>`}
+ return `<div class="mh"><div class="lgn mhlg" style="display:flex;text-align:center"><span class="mxl">${lgl(m.lg)}${LGN[m.lg]}</span>${(()=>{const q=fmRound(m);return q?`<span class="mhr">${esc(q)}</span>`:""})()}<span class="mhd">${d[0]} ${d[1]} · ${m.tm}</span> <button class="fav ${favs.has(m.id)?"on":""}" data-f="${m.id}">${favs.has(m.id)?"★":"☆"}</button></div><div class="big"><div ${tmA(m.hi,m.h)}>${crest(m.h)}${m.h}</div><div><div class="sc">${sc?'<span class="sd">'+m.s[0]+'</span> - <span class="sd">'+m.s[1]+'</span>':"vs"}</div>${st}</div><div ${tmA(m.ai,m.a)}>${crest(m.a)}${m.a}</div></div>${mCoaches(m)}${mScorers(m)}</div>`}
 const MOMS={};
 function momBlock(m){
  if(!API.key||!m.fid)return "";
