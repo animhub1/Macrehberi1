@@ -1949,8 +1949,7 @@ function mTrack(m,n){n=n||0;if(!m.fid||!FM.url)return;
  fmMatch(m.fid,6e4).then(j=>{if(app.dataset.mc!==m.id||page!=="mc")return;const b=$("#mtrk");if(!b||b.firstChild)return;
   let u=null;try{u=new URL(j.content.superlive.superLiveUrl)}catch(e){}
   if(u&&u.hostname==="pub.fotmob.com"){const sr=(u.searchParams.get("srmatchid")||"").replace("sr:match:","");
-   if(/^\d+$/.test(sr)){mSir();const d=document.createElement("div");b.appendChild(d);SIR("addWidget",d,"match.lmt",{matchId:+sr})}
-   else{u.searchParams.set("a","false");u.searchParams.set("dark",document.documentElement.dataset.theme==="light"?"false":"true");u.searchParams.set("hl","tr");u.searchParams.set("gdpr","0");
+   {u.searchParams.set("a","false");u.searchParams.set("dark",document.documentElement.dataset.theme==="light"?"false":"true");u.searchParams.set("hl","tr");u.searchParams.set("gdpr","0");
     const f=document.createElement("iframe");f.src=u.href;f.title="Canlı takip";f.loading="lazy";b.appendChild(f)}}
   else if(n<5)setTimeout(()=>mTrack(m,n+1),6e4)}).catch(()=>{if(n<5)setTimeout(()=>mTrack(m,n+1),6e4)})}
 const MTV={};
