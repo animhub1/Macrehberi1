@@ -1203,24 +1203,58 @@ select{cursor:pointer}
 #dlg .lgd-i{border-radius:16px;padding:9px 11px;background:linear-gradient(145deg,color-mix(in srgb,#fff 10%,transparent),color-mix(in srgb,#fff 2%,transparent));border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 16%,transparent)}
 #dlg .lgd-i.on{border-color:color-mix(in srgb,var(--to) 60%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--to) 26%,transparent),color-mix(in srgb,var(--to) 8%,transparent))}
 /* ===== Değerler sekmesi ===== */
-.vltabs{display:flex;gap:8px;margin:2px 0 12px}
+.vlseg{display:inline-flex;gap:2px;padding:4px;margin:2px 0 14px;border-radius:999px;background:color-mix(in srgb,var(--tx) 8%,transparent);border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 14%,transparent)}
+.vlseg button{border:0;background:transparent;color:var(--tx);padding:9px 22px;border-radius:999px;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.vlseg button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 88%,#fff),var(--ac));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px color-mix(in srgb,var(--ac) 40%,transparent)}
+.vlsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 14px}
+.vls{padding:14px 16px;border-radius:20px;min-width:0;background:linear-gradient(145deg,color-mix(in srgb,#fff 10%,transparent),color-mix(in srgb,#fff 2%,transparent)),color-mix(in srgb,var(--card) 76%,transparent);border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 18%,transparent)}
+.vls>small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.vls .big{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.vls>span{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+.vlc{cursor:pointer}.vlc:active{transform:scale(.99)}
+.vlsr{display:flex;align-items:center;gap:12px;min-width:0}
+.vlsr img{width:46px;height:46px;object-fit:contain;flex:none}
+.vlsr img.vlpl{border-radius:50%;object-fit:cover}
+.vlsr div{min-width:0}
+.vlsr b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlsr span{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlch{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.vlch::-webkit-scrollbar{display:none}
+.vlch .chip{flex:none}
+.vlpod{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:10px;align-items:end;margin:6px 0 14px}
+.vlpc{--c:#c3ccd6;position:relative;min-width:0;text-align:center;padding:20px 8px 14px;border-radius:22px;cursor:pointer;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 24%,transparent),color-mix(in srgb,#fff 2%,transparent) 70%);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 24%,transparent),0 10px 26px rgba(0,0,0,.2);-webkit-tap-highlight-color:transparent}
+.vlpc:active{transform:scale(.985)}
+.vlpc.p1{--c:#f5c542;padding-top:28px;padding-bottom:18px}
+.vlpc.p3{--c:#cd8a54}
+.vlm{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#1b1b1b;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.vlpc img{display:block;width:56px;height:56px;object-fit:contain;margin:4px auto 10px}
+.vlpc.p1 img{width:72px;height:72px}
+.vlpc img.vlpl{border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--tx) 10%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent)}
+.vlpc .n{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlpc small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlpc .v{display:block;margin-top:8px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.vlpc.p1 .v{font-size:18px;color:var(--c)}
 .vlb{padding:6px 8px}
-.vlr{display:grid;grid-template-columns:30px 42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 6px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vlr{display:grid;grid-template-columns:28px 44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 6px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vlr+.vlr{border-top:1px solid color-mix(in srgb,var(--tx) 8%,transparent)}
 .vlr:active{background:color-mix(in srgb,var(--tx) 8%,transparent)}
 .vli{font-weight:800;color:var(--mut);text-align:center;font-variant-numeric:tabular-nums}
-.vlr:nth-child(-n+3) .vli{color:var(--to)}
-.vlr>img{width:40px;height:40px;object-fit:contain}
+.vlr>img{width:42px;height:42px;object-fit:contain}
 .vlr>img.vlpl{border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--tx) 10%,transparent)}
 .vln{min-width:0}
 .vln b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vln small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.vlbar{height:5px;border-radius:99px;background:color-mix(in srgb,var(--tx) 10%,transparent);margin-top:7px;overflow:hidden}
-.vlbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--to),color-mix(in srgb,var(--to) 45%,#fff))}
-.vlv{white-space:nowrap;font-size:15px;font-variant-numeric:tabular-nums}
+.vln small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden}
+.vln small img.vlt{width:14px;height:14px;object-fit:contain;flex:none}
+.vlpos{padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:800;color:#fff;background:var(--mut)}
+.vlpos.keepers{background:#d49b0b}.vlpos.defenders{background:#2f7ee0}.vlpos.midfielders{background:#1f9d57}.vlpos.attackers{background:#d6453d}
+.vlbar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--tx) 10%,transparent);margin-top:8px;overflow:hidden}
+.vlbar i{display:block;height:100%;border-radius:99px;transform-origin:left;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 50%,#fff));animation:vlg .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vlg{from{transform:scaleX(0)}}
+.vlv{white-space:nowrap;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .vlp{position:relative;height:30px;border-radius:99px;margin:0 0 12px;overflow:hidden;background:color-mix(in srgb,var(--tx) 8%,transparent);border:1px solid color-mix(in srgb,var(--tx) 10%,transparent)}
-.vlp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--to) 55%,transparent),color-mix(in srgb,var(--to) 25%,transparent));transition:width .35s ease}
+.vlp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 55%,transparent),color-mix(in srgb,var(--ac) 22%,transparent));transition:width .35s ease}
 .vlp span{position:relative;display:block;text-align:center;line-height:30px;font-size:12.5px;font-weight:700}
+@media(max-width:520px){.vlpod{gap:8px}.vlpc{padding-left:4px;padding-right:4px}.vlpc img{width:46px;height:46px}.vlpc.p1 img{width:58px;height:58px}.vlpc .n{font-size:12.5px}.vlpc .v{font-size:13.5px}.vlpc.p1 .v{font-size:15.5px}.vls .big{font-size:24px}.vlseg button{padding:9px 18px}}
 /* ===== oyuncu sayfası: üst çubuğun altında açılır, alt menü üstte kalır (takım sayfası gibi) ===== */
 header{z-index:60!important}
 #plv{top:var(--hh,0px)!important;z-index:50!important;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
@@ -2378,26 +2412,38 @@ function vlLoad(P){
     pump();const n=Date.now();if(n-last>500){last=n;render()}})}};
  if(!ids.length){fin();return}
  pump()}
+let vlPos="all";
 function lgDegerler(P){
  if(!(P.TB.all||[]).length)return lgNote("Bu lig için takım listesi yok.");
  vlLoad(P);const c=VLD[lgKey()];
- const tabs=`<div class="vltabs">${[["c","Kulüpler"],["p","Oyuncular"]].map(([k,l])=>`<button class="chip ${vlM===k?"on":""}" data-lg2="vm|${k}">${l}</button>`).join("")}</div>`;
- if(!c)return tabs;
+ const seg=`<div class="vlseg">${[["c","Kulüpler"],["p","Oyuncular"]].map(([k,l])=>`<button class="${vlM===k?"on":""}" data-lg2="vm|${k}">${l}</button>`).join("")}</div>`;
+ if(!c)return seg;
  const T=Object.values(c.teams),withV=T.filter(t=>t.total>0);
  const prog=c.busy?`<div class="vlp"><i style="width:${Math.max(4,Math.round(c.done/c.total*100))}%"></i><span>${c.done}/${c.total} takımın kadrosu yükleniyor…</span></div>`:"";
- if(!withV.length)return tabs+prog+(c.busy?"":lgNote("Bu lig için oyuncu piyasa değeri verisi alınamadı."));
- let body="";
+ if(!withV.length)return seg+prog+(c.busy?"":lgNote("Bu lig için oyuncu piyasa değeri verisi alınamadı."));
+ const clubs=withV.slice().sort((a,b)=>b.total-a.total),all=[];
+ withV.forEach(t=>t.players.forEach(p=>{if(p.v>0)all.push(p)}));all.sort((a,b)=>b.v-a.v);
+ const lg=clubs.reduce((s,t)=>s+t.total,0);
+ const IM="referrerpolicy=\"no-referrer\" loading=\"lazy\" onerror=\"this.style.visibility='hidden'\"";
+ const tl=(id,c)=>`<img ${c?`class="${c}" `:""}src="${fmTeamLogo(id)}" alt="" ${IM}>`;
+ const pi=id=>`<img class="vlpl" src="https://images.fotmob.com/image_resources/playerimages/${id}.png" alt="" ${IM}>`;
+ const sum=`<div class="vlsum"><div class="vls"><small>Toplam lig değeri</small><b class="big">${vlFmt(lg)}</b><span>${withV.length} takım · ${all.length} oyuncu</span></div>`
+  +`<div class="vls vlc" data-tm="${clubs[0].id}"><small>En değerli kulüp</small><div class="vlsr">${tl(clubs[0].id)}<div><b>${esc(clubs[0].name)}</b><span>${vlFmt(clubs[0].total)}</span></div></div></div>`
+  +`<div class="vls vlc" data-pid="${all[0].id}"><small>En değerli oyuncu</small><div class="vlsr">${pi(all[0].id)}<div><b>${esc(all[0].name)}</b><span>${lgMn(all[0].v)} · ${esc(all[0].tn)}</span></div></div></div></div>`;
+ const pod=it=>it.length<3?"":`<div class="vlpod">${[1,0,2].map(i=>`<div class="vlpc p${i+1}" ${it[i].att}><span class="vlm">${i+1}</span>${it[i].img}<b class="n">${esc(it[i].name)}</b><small>${esc(it[i].sub)}</small><span class="v">${it[i].v}</span></div>`).join("")}</div>`;
+ let body="",more="";
  if(vlM==="c"){
-  const L=withV.slice().sort((a,b)=>b.total-a.total),mx=L[0].total;
-  body=`<div class="box vlb">`+L.map((t,i)=>{
-   const top=t.players.filter(p=>p.v>0).sort((a,b)=>b.v-a.v)[0];
-   return `<div class="vlr" data-tm="${t.id}"><span class="vli">${i+1}</span><img src="${fmTeamLogo(t.id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><div class="vln"><b>${esc(t.name)}</b><small>${t.cnt} oyuncunun değeri${top?" · En değerlisi: "+esc(top.name)+" "+lgMn(top.v):""}</small><div class="vlbar"><i style="width:${(t.total/mx*100).toFixed(1)}%"></i></div></div><b class="vlv">${vlFmt(t.total)}</b></div>`}).join("")+`</div>`}
+  const mx=clubs[0].total,st=clubs.length>=3?3:0;
+  body=pod(clubs.slice(0,3).map(t=>({att:`data-tm="${t.id}"`,img:tl(t.id),name:t.name,sub:`ort. ${lgMn(t.total/Math.max(1,t.cnt))}`,v:vlFmt(t.total)})))
+   +`<div class="box vlb">`+clubs.slice(st).map((t,i)=>`<div class="vlr" data-tm="${t.id}"><span class="vli">${i+st+1}</span>${tl(t.id)}<div class="vln"><b>${esc(t.name)}</b><small>${t.cnt} oyuncu · ort. ${lgMn(t.total/Math.max(1,t.cnt))}</small><div class="vlbar"><i style="width:${(t.total/mx*100).toFixed(1)}%"></i></div></div><b class="vlv">${vlFmt(t.total)}</b></div>`).join("")+`</div>`}
  else{
-  const all=[];withV.forEach(t=>t.players.forEach(p=>{if(p.v>0)all.push(p)}));all.sort((a,b)=>b.v-a.v);
-  body=`<div class="box vlb">`+all.slice(0,vlN).map((p,i)=>`<div class="vlr" data-pid="${p.id}"><span class="vli">${i+1}</span><img class="vlpl" src="https://images.fotmob.com/image_resources/playerimages/${p.id}.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><div class="vln"><b>${esc(p.name)}</b><small>${esc(p.tn)}${VLPOS[p.pos]?" · "+VLPOS[p.pos]:""}${p.age?" · "+p.age+" yaş":""}</small></div><b class="vlv">${lgMn(p.v)}</b></div>`).join("")
-   +(all.length>vlN?`<div style="text-align:center;margin-top:10px"><button class="chip" data-lg2="vmore">Daha fazla göster (${all.length-vlN})</button></div>`:"")+`</div>`}
+  const fl=vlPos==="all"?all:all.filter(p=>p.pos===vlPos),st=fl.length>=3?3:0;
+  const chips=`<div class="vlch">${[["all","Tümü"],["keepers","Kaleci"],["defenders","Defans"],["midfielders","Orta saha"],["attackers","Forvet"]].map(([k,l])=>`<button class="chip ${vlPos===k?"on":""}" data-lg2="vp|${k}">${l}</button>`).join("")}</div>`;
+  body=chips+pod(fl.slice(0,3).map(p=>({att:`data-pid="${p.id}"`,img:pi(p.id),name:p.name,sub:p.tn,v:lgMn(p.v)})))
+   +(fl.length>st?`<div class="box vlb">`+fl.slice(st,vlN+3).map((p,i)=>`<div class="vlr" data-pid="${p.id}"><span class="vli">${i+st+1}</span>${pi(p.id)}<div class="vln"><b>${esc(p.name)}</b><small>${tl(p.tid,"vlt")}${esc(p.tn)}${VLPOS[p.pos]?`<span class="vlpos ${p.pos}">${VLPOS[p.pos]}</span>`:""}${p.age?`<span>${p.age} yaş</span>`:""}</small></div><b class="vlv">${lgMn(p.v)}</b></div>`).join("")
+   +(fl.length>vlN+3?`<div style="text-align:center;margin-top:10px"><button class="chip" data-lg2="vmore">Daha fazla göster (${fl.length-vlN-3})</button></div>`:"")+`</div>`:(fl.length?"":lgNote("Bu pozisyonda değeri olan oyuncu yok.")))}
  const miss=c.busy?"":(c.err?` ${c.err} takımın verisi alınamadı.`:"")+(T.length-withV.length?` ${T.length-withV.length} takımda oyuncu değeri verisi yok.`:"");
- return tabs+prog+body+`<div class="note" style="margin-top:8px">Kadro değeri, kadrodaki oyuncuların FotMob'daki piyasa değerlerinin toplamıdır. Değeri girilmemiş oyuncular toplama dahil edilmez, bu yüzden gerçek kadro değerinden düşük çıkabilir.${miss}</div>`}
+ return seg+prog+sum+body+`<div class="note" style="margin-top:8px">Kadro değeri, kadrodaki oyuncuların FotMob'daki piyasa değerlerinin toplamıdır. Değeri girilmemiş oyuncular toplama dahil edilmez, bu yüzden gerçek kadro değerinden düşük çıkabilir.${miss}</div>`}
 function lgBody2(P){return({ov:lgOv,tb:lgTbPage,fx:lgFxP,ps:p=>lgStatsView(p,"p"),ts:p=>lgStatsView(p,"t"),vl:lgDegerler,tr:lgTr,ss:lgSs}[lgt]||(()=>""))(P)}
 function ligPage(){const c=LGD[lgKey()],P=c&&c.P,F=LGF[lgv];
  const hd=`<div class="lgh">${lgLg(F)}<div><b>${esc((P&&P.dt.name)||F.n)}</b><small>${F.ctry}</small></div>${P&&P.seasons.length?`<select id="lgse">${P.seasons.map(s=>`<option ${s===(P.dt.selectedSeason||lgSn)?"selected":""}>${esc(s)}</option>`).join("")}</select>`:""}</div>`;
@@ -2408,7 +2454,7 @@ function ligPage(){const c=LGD[lgKey()],P=c&&c.P,F=LGF[lgv];
  app.innerHTML=pick+hd+tabs+er+(P?lgBody2(P):(c&&c.st==="err"?"":""))}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-lg2]");if(!t||e.target.closest("[data-tm],[data-pid]"))return;const[a,b,c]=t.dataset.lg2.split("|"),P=lgP();
  if(a==="tb"){lgTb=b;render()}
- else if(a==="vm"){vlM=b;vlN=25;render()}else if(a==="vmore"){vlN+=25;render()}
+ else if(a==="vm"){vlM=b;vlN=25;render()}else if(a==="vp"){vlPos=b;vlN=25;render()}else if(a==="vmore"){vlN+=25;render()}
  else if(a==="rd"&&P){const rd=lgRd||P.rd,i=P.rounds.indexOf(rd);lgRd=b==="0"?P.rd:P.rounds[Math.max(0,Math.min(P.rounds.length-1,i+ +b))];render()}
  else if(a==="st"&&P)lgStat(b,+c);
  else if(a==="more"){lgTrN+=40;render()}
