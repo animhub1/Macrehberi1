@@ -2375,7 +2375,7 @@ function vlLoad(P){
     pump();const n=Date.now();if(n-last>500){last=n;render()}})}};
  if(!ids.length){fin();return}
  pump()}
-function lgVal(P){
+function lgDegerler(P){
  if(!(P.TB.all||[]).length)return lgNote("Bu lig için takım listesi yok.");
  vlLoad(P);const c=VLD[lgKey()];
  const tabs=`<div class="vltabs">${[["c","Kulüpler"],["p","Oyuncular"]].map(([k,l])=>`<button class="chip ${vlM===k?"on":""}" data-lg2="vm|${k}">${l}</button>`).join("")}</div>`;
@@ -2395,7 +2395,7 @@ function lgVal(P){
    +(all.length>vlN?`<div style="text-align:center;margin-top:10px"><button class="chip" data-lg2="vmore">Daha fazla göster (${all.length-vlN})</button></div>`:"")+`</div>`}
  const miss=c.busy?"":(c.err?` ${c.err} takımın verisi alınamadı.`:"")+(T.length-withV.length?` ${T.length-withV.length} takımda oyuncu değeri verisi yok.`:"");
  return tabs+prog+body+`<div class="note" style="margin-top:8px">Kadro değeri, kadrodaki oyuncuların FotMob'daki piyasa değerlerinin toplamıdır. Değeri girilmemiş oyuncular toplama dahil edilmez, bu yüzden gerçek kadro değerinden düşük çıkabilir.${miss}</div>`}
-function lgBody2(P){return({ov:lgOv,tb:lgTbPage,fx:lgFxP,ps:p=>lgStatsView(p,"p"),ts:p=>lgStatsView(p,"t"),vl:lgVal,tr:lgTr,ss:lgSs}[lgt]||(()=>""))(P)}
+function lgBody2(P){return({ov:lgOv,tb:lgTbPage,fx:lgFxP,ps:p=>lgStatsView(p,"p"),ts:p=>lgStatsView(p,"t"),vl:lgDegerler,tr:lgTr,ss:lgSs}[lgt]||(()=>""))(P)}
 function ligPage(){const c=LGD[lgKey()],P=c&&c.P,F=LGF[lgv];
  const hd=`<div class="lgh">${lgLg(F)}<div><b>${esc((P&&P.dt.name)||F.n)}</b><small>${F.ctry}</small></div>${P&&P.seasons.length?`<select id="lgse">${P.seasons.map(s=>`<option ${s===(P.dt.selectedSeason||lgSn)?"selected":""}>${esc(s)}</option>`).join("")}</select>`:""}</div>`;
  const ks=LGPIN.filter(k=>LGF[k]);if(!ks.includes(lgv)&&LGF[lgv])ks.unshift(lgv);
