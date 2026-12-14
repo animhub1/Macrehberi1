@@ -1260,7 +1260,7 @@ header{z-index:60!important}
 #plv{top:var(--hh,0px)!important;z-index:50!important;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 </style>
 <style>
-/* ===== Menü tuşu (3 çizgi) ve yan menü ===== */
+/* ===== Menü tuşu (3 çizgi) ve yan menü (site temasına uyumlu, cam efektli) ===== */
 #mnb{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px!important}
 .mnic{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;overflow:visible}
 .mnic line{transform-box:fill-box;transform-origin:center;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
@@ -1268,21 +1268,30 @@ header{z-index:60!important}
 #mnb.on .l1{transform:translateY(5px) rotate(45deg)}
 #mnb.on .l2{opacity:0}
 #mnb.on .l3{transform:translateY(-5px) rotate(-45deg)}
-#mnv{position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;-webkit-tap-highlight-color:transparent}
+#mnv{position:fixed;inset:0;z-index:190;background:rgba(6,8,14,.52);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .28s;-webkit-tap-highlight-color:transparent}
 #mnv.open{opacity:1;pointer-events:auto}
-#mnp{position:fixed;top:0;right:0;bottom:0;z-index:200;width:min(84vw,310px);display:flex;flex-direction:column;background:var(--card);color:var(--tx);border-left:1px solid var(--bd);box-shadow:-12px 0 40px rgba(0,0,0,.28);transform:translateX(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;padding-top:env(safe-area-inset-top,0px)}
-#mnp.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.mnh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.mnh b{font-weight:800}
-#mnx{background:none;border:0;color:var(--mut);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
-#mnx:hover{background:color-mix(in srgb,var(--tx) 8%,transparent)}
-.mnl{display:flex;flex-direction:column;gap:4px;padding:4px 10px;flex:1;overflow-y:auto}
-.mnf{padding:8px 10px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);margin-top:auto}
-.mni{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;color:var(--tx);font:700 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:14px 14px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
-.mni i{font-style:normal;font-size:20px;line-height:1;width:24px;display:inline-flex;justify-content:center;color:var(--ac)}
-.mni:hover,.mni:active{background:color-mix(in srgb,var(--tx) 8%,transparent)}
-.mni.on{background:color-mix(in srgb,var(--ac) 14%,transparent)}
-@media(prefers-reduced-motion:reduce){#mnp,#mnv,.mnic line{transition:none!important}}
+#mnp{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:200;width:min(86vw,330px);display:flex;flex-direction:column;overflow:hidden;color:#fff;border-radius:30px;border:1px solid rgba(255,255,255,.26);background:radial-gradient(120% 60% at 100% 0%,color-mix(in srgb,var(--to) 26%,transparent),transparent 60%),linear-gradient(168deg,var(--tb1),var(--tb2));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 28px 70px rgba(0,0,0,.55);transform:translateX(118%);visibility:hidden;transition:transform .36s cubic-bezier(.2,.85,.25,1),visibility 0s .36s}
+#mnp.open{transform:none;visibility:visible;transition:transform .36s cubic-bezier(.2,.85,.25,1),visibility 0s}
+.mnh{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 10px 22px}
+.mnt span{display:block;font-size:26px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.mnt small{display:block;margin-top:5px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ty)}
+#mnx{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;color:#fff;cursor:pointer;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:background .15s,transform .2s}
+#mnx:hover{background:rgba(255,255,255,.26)}#mnx:active{transform:scale(.92)}
+.mnl{display:flex;flex-direction:column;gap:10px;padding:10px 14px;flex:1;overflow-y:auto}
+.mnf{padding:12px 14px 14px;border-top:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.16)}
+.mni{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:10px 14px 10px 10px;border-radius:20px;color:#fff;cursor:pointer;text-align:left;font:800 17px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);-webkit-tap-highlight-color:transparent;transition:background .2s,transform .15s,border-color .2s}
+.mni:hover{background:rgba(255,255,255,.16)}.mni:active{transform:scale(.97)}
+.mni i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:23px;line-height:1;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px rgba(0,0,0,.18);transition:background .2s,color .2s}
+.mni .mna{margin-left:auto;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:transform .2s,opacity .2s}
+.mni:hover .mna{transform:translateX(3px);opacity:.9}
+.mni.on{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.12));border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 18px rgba(0,0,0,.22)}
+.mni.on i{background:linear-gradient(180deg,var(--to),color-mix(in srgb,var(--to) 62%,#000));color:#3d0716;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px color-mix(in srgb,var(--to) 55%,transparent)}
+.mni.on .mna{opacity:1;color:var(--ty)}
+.mns{background:rgba(0,0,0,.2);font-size:16px}.mns i{background:rgba(255,255,255,.1)}
+#mnp.open .mni{animation:mnin .45s cubic-bezier(.2,.9,.3,1) both}
+#mnp.open .mnl .mni:nth-child(1){animation-delay:.08s}#mnp.open .mnl .mni:nth-child(2){animation-delay:.14s}#mnp.open .mnl .mni:nth-child(3){animation-delay:.2s}#mnp.open .mnf .mni{animation-delay:.26s}
+@keyframes mnin{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#mnp,#mnv,.mnic line,.mni,.mni .mna{transition:none!important}#mnp.open .mni{animation:none!important}}
 /* ===== Maç detayı: logo altı golcüler + olaylarda oyuncu fotoları ===== */
 .phw.mp{width:20px;height:20px;font-size:7px;box-shadow:0 0 0 1.5px var(--card)}
 .phw.tp{width:24px;height:24px;font-size:8px}
@@ -1324,12 +1333,13 @@ header{z-index:60!important}
 </header>
 <div id="mnv" aria-hidden="true"></div>
 <aside id="mnp" aria-hidden="true" aria-label="Menü">
- <div class="mnh"><b>Menü</b><button id="mnx" type="button" aria-label="Menüyü kapat">✕</button></div>
+ <div class="mnh"><div class="mnt"><span>Menü</span><small>Hızlı erişim</small></div><button id="mnx" type="button" aria-label="Menüyü kapat">✕</button></div>
  <div class="mnl">
-  <button type="button" class="mni" data-p="kanal"><i>📺</i><span>Kanallar</span></button>
-  <button type="button" class="mni" data-p="lig"><i>🏆</i><span>Lig</span></button>
+  <button type="button" class="mni" data-p="mac"><i>⚽</i><span>Maçlar</span><svg class="mna" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="mni" data-p="kanal"><i>📺</i><span>Kanallar</span><svg class="mna" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="mni" data-p="lig"><i>🏆</i><span>Lig</span><svg class="mna" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
  </div>
- <div class="mnf"><button type="button" class="mni" data-p="ayar"><i>⚙</i><span>Ayarlar</span></button></div>
+ <div class="mnf"><button type="button" class="mni mns" data-p="ayar"><i>⚙</i><span>Ayarlar</span><svg class="mna" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </aside>
 <main id="app"></main>
 <footer>© 2026 — Yayın hakları ilgili kuruluşlara aittir.</footer>
