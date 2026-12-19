@@ -4,7 +4,9 @@
  * SofaScore API Proxy
  * Vercel Serverless Functions
  *
- * Route: /api/v1/*
+ * Routes:
+ * /api/health
+ * /api/v1/*
  */
 
 const SOFASCORE_API = "https://www.sofascore.com";
@@ -62,11 +64,12 @@ function getTTL(path) {
 }
 
 // ------------------------------------------
-// JSON ERROR
+// JSON RESPONSE
 // ------------------------------------------
 
 function sendJSON(res, status, data, cors) {
   res.statusCode = status;
+
   res.setHeader(
     "Content-Type",
     "application/json; charset=utf-8"
@@ -84,13 +87,16 @@ function sendJSON(res, status, data, cors) {
 // ------------------------------------------
 
 export default async function handler(req, res) {
+
   const cors = getCors(req);
 
-  // CORS PREFLIGHT
   Object.entries(cors).forEach(([key, value]) => {
     res.setHeader(key, value);
   });
 
+  res.setHeader("X-Proxy-Platform", "Vercel");
+
+  // OPTIONS
   if (req.method === "OPTIONS") {
     res.statusCode = 204;
     return res.end();
@@ -136,12 +142,16 @@ export default async function handler(req, res) {
   }
 
   // TARGET URL
+  const apiPath = url.pathname.replace(
+    /^\/api\/v1/,
+    "/api/v1"
+  );
+
   const target =
-    SOFASCORE_API +
-    url.pathname.replace(/^\/api\/v1/, "/api/v1") +
-    url.search;
+    SOFASCORE_API + apiPath + url.search;
 
   try {
+
     // UPSTREAM REQUEST
     const upstream = await fetch(target, {
       method: "GET",
@@ -157,44 +167,54 @@ export default async function handler(req, res) {
 
     // RESPONSE HEADERS
     res.setHeader(
-      "Content-Type",
-      upstream.headers.get("Content-Type") ||
-      "application/json; charset=utf-8"
-    );
-
-    res.setHeader(
       "X-Upstream-Status",
       String(upstream.status)
     );
 
     res.setHeader(
-      "X-Proxy-Platform",
-      "Vercel"
+      "Content-Type",
+      upstream.headers.get("Content-Type") ||
+      "application/json; charset=utf-8"
     );
 
-    // SUCCESSFUL RESPONSE CACHE
+    // CACHE
     if (upstream.ok) {
+
       const ttl = getTTL(url.pathname);
 
       res.setHeader(
         "Cache-Control",
         `public, max-age=0, s-maxage=${ttl}, stale-while-revalidate=5`
       );
+
     } else {
-      res.setHeader("Cache-Control", "no-store");
+
+      res.setHeader(
+        "Cache-Control",
+        "no-store"
+      );
+
     }
 
-    // RETURN ORIGINAL RESPONSE BODY
+    // ORIGINAL UPSTREAM RESPONSE
     res.statusCode = upstream.status;
+
     return res.end(body);
 
   } catch (error) {
+
     res.setHeader("Cache-Control", "no-store");
+
+    res.setHeader(
+      "X-Upstream-Status",
+      "CONNECTION_ERROR"
+    );
 
     return sendJSON(res, 502, {
       success: false,
       error: "Upstream request failed",
       message: error.message
     }, cors);
+
   }
 }
