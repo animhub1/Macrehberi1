@@ -1363,6 +1363,61 @@ body header nav button.on i svg{width:22px;height:22px;stroke-width:2.5}
 body header nav button.on i svg.top{width:28px;height:28px;stroke-width:1.4}
 body header nav button i svg.top,body #mnp .mni i svg.top{width:28px;height:28px;stroke-width:1.4}
 </style>
+<style>
+/* ===== Lig sayfası: modern görünüm ===== */
+body main .lgh{padding:20px;border:0;border-radius:28px;color:#fff;background:radial-gradient(120% 140% at 100% 0,rgba(255,255,255,.22),transparent 55%),linear-gradient(135deg,var(--tb,#a8173b),var(--tb2,#5c0b20));box-shadow:0 14px 32px rgba(0,0,0,.22)}
+body main .lgh b{font-size:24px;letter-spacing:-.4px}
+body main .lgh small{color:rgba(255,255,255,.78)}
+body main .lgh select{background-color:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff;border-radius:99px}
+body main .lgh select option{color:#111;background:#fff}
+body main .lgk{width:88px;border:1px solid transparent;border-radius:22px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+body main .lgk-i{border-radius:50%}
+body main .lgk.on{border-color:var(--tb,#a8173b);background:color-mix(in srgb,var(--tb,#a8173b) 18%,var(--card));box-shadow:none}
+body main .lgtabs{gap:4px;padding:5px;margin-bottom:14px;border:1px solid var(--bd);border-radius:99px;background:var(--card)}
+body main .lgtabs button{border:0!important;border-radius:99px!important;padding:9px 16px;font-weight:700;color:var(--mut)}
+body main .lgtabs button.on{background:var(--tb,#a8173b)!important;color:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.22)!important}
+body main .lgf .chip{border-radius:99px;padding:8px 14px}
+body main .lgf .chip.on{background:var(--tx);color:var(--bg)}
+body main .lgc{border-radius:24px;padding:16px}
+body main .lgt{border-collapse:separate;border-spacing:0 4px;font-size:13px;font-variant-numeric:tabular-nums}
+body main .lgt th{border:0;text-transform:none;letter-spacing:0}
+body main .lgt td{border:0;padding:10px 7px;background:color-mix(in srgb,var(--tx) 5%,transparent)}
+body main .lgt td:first-child{border-radius:14px 0 0 14px;font-weight:800}
+body main .lgt td:last-child{border-radius:0 14px 14px 0}
+body main .lgt td.tl{font-weight:700}
+body main .lgt img{width:22px;height:22px;margin-right:8px}
+body main .lgt td.c-pt{font-size:15px;font-weight:800}
+body main .lgm{margin-top:8px;padding:14px 10px;border:1px solid var(--bd);border-radius:18px;background:var(--card)}
+body main .lgd+.lgm{border-top:1px solid var(--bd)}
+body main .lgm .s{font-weight:800}
+body main .lgd{background:none;padding:12px 4px 0;color:var(--mut)}
+/* Genel bakış kartlarının içi */
+body main .lgct{font-size:18px;letter-spacing:-.3px;margin:20px 4px 10px}
+body main .lgc>h4{margin:0 0 10px;font-size:15px}
+body main .lgr{border:0;border-radius:16px;padding:9px 10px;margin-top:6px;background:color-mix(in srgb,var(--tx) 5%,transparent)}
+body main .lgr img{border-radius:50%;background:color-mix(in srgb,var(--tx) 8%,transparent)}
+body main .lgv.f{background:var(--tb,#a8173b);color:#fff}
+body main .lgbar{border-radius:99px;padding:10px 14px}
+body main .lgc .lgm{border:0;background:color-mix(in srgb,var(--tx) 5%,transparent)}
+body main .lgc .lgt td{padding:9px 5px}
+/* Aynı tarz tüm sayfalarda */
+body main .box,body main .rfc,body main .lgc,body #plv .box{border-radius:24px}
+body main .m,body main .ch,body main .ch.kn-c{border-radius:22px}
+body main .hmg,body main .hmtop .hmf{border-radius:22px!important}
+body main .hmtop .hmf{border-top-left-radius:0!important;border-top-right-radius:0!important}
+body main .dstrip{border-radius:22px 22px 0 0}
+body main .mtabs{padding:5px;border-radius:99px;overflow-x:auto}
+body main .mtabs button{border-radius:99px;padding:10px 14px}
+body main .mtabs button.on{background:var(--tb,#a8173b);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+body .chip{border-radius:99px!important;padding:8px 14px}
+body main .tt:not(.lgt),body #dlg .tt:not(.lgt){border-collapse:separate;border-spacing:0 4px;font-variant-numeric:tabular-nums}
+body .tt:not(.lgt) th{border:0;text-transform:none;letter-spacing:0}
+body .tt:not(.lgt) tr:not(.mhl):not(.hl) td{border:0;background:color-mix(in srgb,var(--tx) 5%,transparent)}
+body .tt:not(.lgt) td{padding:10px 6px}
+body .tt:not(.lgt) td:first-child{border-radius:14px 0 0 14px}
+body .tt:not(.lgt) td:last-child{border-radius:0 14px 14px 0}
+body main .ev,body main .frm,body main .tpr{border:0;border-radius:16px;padding:10px 12px;margin-bottom:6px;background:color-mix(in srgb,var(--tx) 5%,transparent)}
+</style>
 <header>
  <a class="brand" href="." aria-label="maçrehberi ana sayfa" onclick="if(window.scrollY)window.scrollTo({top:0,behavior:'smooth'})"><span class="mc">MAÇ</span><span class="hub"><span>REHBERİ</span></span></a>
  <nav><button data-p="mac" class="on"><i><svg class="top" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12.00 8.40L12.00 5.20M15.42 10.89L18.47 9.90M14.12 14.91L16.00 17.50M9.88 14.91L8.00 17.50M8.58 10.89L5.53 9.90"/><path style="fill:currentColor;stroke:none" d="M12.00 8.40L15.42 10.89L14.12 14.91L9.88 14.91L8.58 10.89zM12.00 5.20L14.43 4.06L14.42 2.30A10 10 0 0 0 9.58 2.30L9.57 4.06zM18.47 9.90L20.30 11.86L21.98 11.30A10 10 0 0 0 20.48 6.70L18.80 7.24zM16.00 17.50L14.70 19.85L15.75 21.27A10 10 0 0 0 19.66 18.43L18.63 17.00zM8.00 17.50L5.37 17.00L4.34 18.43A10 10 0 0 0 8.25 21.27L9.30 19.85zM5.53 9.90L5.20 7.24L3.52 6.70A10 10 0 0 0 2.02 11.30L3.70 11.86z"/></svg></i><span>Maçlar</span></button><button data-p="kanal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 3l4 4 4-4"/></svg></i><span>Kanallar</span></button><button data-p="lig"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v5M8 20h8"/></svg></i><span>Lig</span></button><span class="nvi" aria-hidden="true"></span></nav>
