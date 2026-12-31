@@ -2438,18 +2438,22 @@ function vlLoad(P){
  if(c&&(c.busy||(c.st==="ok"&&Date.now()-c.t<18e5)))return;
  const rows=(P.TB.all||[]).filter(r=>r&&r.id),ids=[...new Set(rows.map(r=>String(r.id)))];
  c=VLD[k]={busy:true,st:"load",done:0,total:ids.length,teams:{},err:0,t:Date.now()};
- let i=0,run=0,last=0;
- const fin=()=>{c.busy=false;c.st="ok";c.t=Date.now();render()};
- const pump=()=>{
-  while(run<4&&i<ids.length){
-   const id=ids[i++];run++;
-   const src=TMD[id]&&TMD[id].st==="ok"&&TMD[id].P?Promise.resolve(TMD[id].P):tmFetch(id).then(j=>{const Pp=tmParse(j);TMD[id]={st:"ok",t:Date.now(),P:Pp};return Pp});
-   src.then(Pp=>{c.teams[id]=vlTeam(Pp,id,rows)}).catch(()=>{c.err++}).then(()=>{
-    run--;c.done++;
-    if(c.done>=c.total){fin();return}
-    pump();const n=Date.now();if(n-last>500){last=n;render()}})}};
- if(!ids.length){fin();return}
- pump()}
+ const has=Pp=>!!(Pp&&(Pp.sq||[]).some(g=>g.title!=="coach"&&tmArr(g.members).length));
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const limit=p=>Promise.race([p,wait(20000).then(()=>{throw new Error("zaman aşımı")})]);
+ /* her takım en fazla 3 kez denenir */
+ const one=async id=>{
+  for(let n=1;n<=3;n++){
+   try{
+    let Pp=TMD[id]&&TMD[id].st==="ok"&&has(TMD[id].P)?TMD[id].P:null;
+    if(!Pp){Pp=tmParse(await limit(tmFetch(id)));if(!has(Pp))throw new Error("kadro boş");TMD[id]={st:"ok",t:Date.now(),P:Pp}}
+    c.teams[id]=vlTeam(Pp,id,rows);return}
+   catch(e){if(n<3)await wait(1500*n)}}
+  c.err++};
+ let i=0;
+ const worker=async()=>{while(i<ids.length){await one(ids[i++]);c.done++;if(VLD[k]===c&&page==="lig"&&lgt==="vl")render()}};
+ Promise.all([worker(),worker(),worker()]).then(()=>{c.busy=false;c.st="ok";c.t=Date.now();render()})}
+document.addEventListener("click",e=>{if(e.target.closest("[data-vlr]")){delete VLD[lgKey()];render()}});
 let vlPos="all";
 function lgDegerler(P){
  if(!(P.TB.all||[]).length)return lgNote("Bu lig için takım listesi yok.");
@@ -2458,6 +2462,7 @@ function lgDegerler(P){
  if(!c)return seg;
  const T=Object.values(c.teams),withV=T.filter(t=>t.total>0);
  const prog=c.busy?`<div class="vlp"><i style="width:${Math.max(4,Math.round(c.done/c.total*100))}%"></i><span>${c.done}/${c.total} takımın kadrosu yükleniyor…</span></div>`:"";
+ if(c.busy)return seg+prog+lgNote("Tüm takımlar yüklenince sonuç tek seferde gösterilecek.");
  if(!withV.length)return seg+prog+(c.busy?"":lgNote("Bu lig için oyuncu piyasa değeri verisi alınamadı."));
  const clubs=withV.slice().sort((a,b)=>b.total-a.total),all=[];
  withV.forEach(t=>t.players.forEach(p=>{if(p.v>0)all.push(p)}));all.sort((a,b)=>b.v-a.v);
@@ -2481,7 +2486,8 @@ function lgDegerler(P){
    +(fl.length>st?`<div class="box vlb">`+fl.slice(st,vlN+3).map((p,i)=>`<div class="vlr" data-pid="${p.id}"><span class="vli">${i+st+1}</span>${pi(p.id)}<div class="vln"><b>${esc(p.name)}</b><small>${tl(p.tid,"vlt")}${esc(p.tn)}${VLPOS[p.pos]?`<span class="vlpos ${p.pos}">${VLPOS[p.pos]}</span>`:""}${p.age?`<span>${p.age} yaş</span>`:""}</small></div><b class="vlv">${lgMn(p.v)}</b></div>`).join("")
    +(fl.length>vlN+3?`<div style="text-align:center;margin-top:10px"><button class="chip" data-lg2="vmore">Daha fazla göster (${fl.length-vlN-3})</button></div>`:"")+`</div>`:(fl.length?"":lgNote("Bu pozisyonda değeri olan oyuncu yok.")))}
  const miss=c.busy?"":(c.err?` ${c.err} takımın verisi alınamadı.`:"")+(T.length-withV.length?` ${T.length-withV.length} takımda oyuncu değeri verisi yok.`:"");
- return seg+prog+sum+body+`<div class="note" style="margin-top:8px">Kadro değeri, kadrodaki oyuncuların FotMob'daki piyasa değerlerinin toplamıdır. Değeri girilmemiş oyuncular toplama dahil edilmez, bu yüzden gerçek kadro değerinden düşük çıkabilir.${miss}</div>`}
+ const retry=c.err?`<div style="text-align:center;margin:0 0 10px"><button class="chip" data-vlr="1">${c.err} takım yüklenemedi · Tekrar dene</button></div>`:"";
+ return seg+retry+sum+body+`<div class="note" style="margin-top:8px">Kadro değeri, kadrodaki oyuncuların FotMob'daki piyasa değerlerinin toplamıdır. Değeri girilmemiş oyuncular toplama dahil edilmez, bu yüzden gerçek kadro değerinden düşük çıkabilir.${miss}</div>`}
 function lgBody2(P){return({ov:lgOv,tb:lgTbPage,fx:lgFxP,ps:p=>lgStatsView(p,"p"),ts:p=>lgStatsView(p,"t"),vl:lgDegerler,tr:lgTr,ss:lgSs}[lgt]||(()=>""))(P)}
 function ligPage(){const c=LGD[lgKey()],P=c&&c.P,F=LGF[lgv];
  const hd=`<div class="lgh">${lgLg(F)}<div><b>${esc((P&&P.dt.name)||F.n)}</b><small>${F.ctry}</small></div>${P&&P.seasons.length?`<select id="lgse">${P.seasons.map(s=>`<option ${s===(P.dt.selectedSeason||lgSn)?"selected":""}>${esc(s)}</option>`).join("")}</select>`:""}</div>`;
@@ -3212,6 +3218,22 @@ pitch=function(m,h,a,RT,SUBO,AST){
   g+=place(a,true)+place(h,false);
   return `<svg class="kpit" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-width:720px;margin:0 auto;border-radius:14px">${g}</svg>`;
 };
+</script>
+<script>
+/* ===== Logolar yanıp sönmesin: yüklenmiş görsel hemen çizilir, bozuk olan tekrar denenmez ===== */
+(function(){
+ const OK=new Set(),BAD=new Map(),key=i=>i.getAttribute("src")||"";
+ document.addEventListener("load",e=>{const t=e.target;if(t&&t.tagName==="IMG"){OK.add(key(t));BAD.delete(key(t))}},true);
+ document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&key(t))BAD.set(key(t),Date.now())},true);
+ function fix(i){
+  const u=key(i);
+  if(OK.has(u)){i.loading="eager";i.decoding="sync"}
+  else if(Date.now()-(BAD.get(u)||0)<3e5){i.dispatchEvent(new Event("error"));if(!i.isConnected)i.onerror=null}
+ }
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;
+  if(n.tagName==="IMG")fix(n);else n.querySelectorAll&&n.querySelectorAll("img").forEach(fix)}})
+ .observe(document.documentElement,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
