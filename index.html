@@ -3171,5 +3171,47 @@ function plRender(v){const j=PL.d,top=v.scrollTop,tcs=j.primaryTeam&&j.primaryTe
  },true);
 })();
 </script>
+<script>
+/* ===== Kadro sahası: büyük oyuncular (eski pitch fonksiyonunun yerine geçer) ===== */
+pitch=function(m,h,a,RT,SUBO,AST){
+  const W=400,H=780,C=H/2;
+  let g=`<rect width="${W}" height="${H}" fill="#175546"/>`;
+  for(let i=1;i<12;i+=2)g+=`<rect y="${i*65}" width="${W}" height="65" fill="#fff" opacity=".03"/>`;
+  g+=`<g fill="none" stroke="#a9d6c6" stroke-width="1.8"><rect x="12" y="6" width="376" height="${H-12}"/><line x1="12" y1="${C}" x2="388" y2="${C}"/><circle cx="200" cy="${C}" r="53"/><rect x="83" y="6" width="234" height="105"/><rect x="146" y="6" width="108" height="36"/><path d="M160 111a50 50 0 0 0 80 0"/><rect x="83" y="${H-111}" width="234" height="105"/><rect x="146" y="${H-42}" width="108" height="36"/><path d="M160 ${H-111}a50 50 0 0 1 80 0"/></g>`;
+  const best=Math.max(0,...[h,a].flatMap(t=>(t&&t.startXI)||[]).map(x=>(RT[x.player.id]||{}).r||0));
+  const box=(x,y,w,f)=>`<rect x="${x}" y="${y}" width="${w}" height="12" rx="4" fill="${f}"/>`;
+  const txt=(x,y,t,s,f)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" style="fill:${f}">${t}</text>`;
+  const mk=(p,x,y,top,gk,k)=>{
+    const R=RT[p.id]||{},id=p.id;
+    let nm=String(p.name||"").trim().split(/\s+/).pop()||"";
+    if(nm.length>11)nm=nm.slice(0,10)+"…";
+    const main=top?(gk?"#22e61e":"#fff"):"#7d0f33",num=top?(gk?"#fff":"#c8404a"):"#fff",ring=top?main:"#8a1038";
+    /* her şey (0,0) merkezli çizilir, dıştaki grup taşır ve büyütür */
+    let o=`<g transform="translate(${x} ${y}) scale(${k})"><g class="mkp${R.rd?" off":""}" data-pid="${id}"><clipPath id="cp${id}"><circle r="18"/></clipPath><circle r="19" fill="#fff" stroke="${ring}" stroke-width="2"/>`;
+    o+=`<image href="https://images.fotmob.com/image_resources/playerimages/${id}.png" x="-18" y="-18" width="36" height="36" clip-path="url(#cp${id})" preserveAspectRatio="xMidYMid slice" referrerpolicy="no-referrer" onerror="this.remove()"/>`;
+    o+=`<circle cx="-14" cy="13" r="8" fill="${main}"/>`+txt(-14,16,esc(p.number),9,num);
+    if(p.captain)o+=`<circle cx="14" cy="13" r="6" fill="#fff"/>`+txt(14,16,"C",8.5,"#111");
+    o+=txt(0,32,(R.r&&R.r===best?"⭐":"")+esc(nm),11,"#fff");
+    if(R.r)o+=box(7,-23,22,rcol(R.r))+txt(18,-14,R.r.toFixed(1),9,"#fff");
+    const ic=[];if(R.g)ic.push("ball");if(AST[id])ic.push("ast");if(R.y)ic.push("y");if(R.rd)ic.push("r");
+    ic.forEach((t,j)=>{const ix=-29,iy=-23+j*12;o+=box(ix,iy,12,"#10241f");
+      o+=t==="ball"?`<use href="#ic-ball" x="${ix+1.5}" y="${iy+1.5}" width="9" height="9"/>`
+        :t==="ast"?txt(ix+6,iy+9,"A",8,"#fff")
+        :`<rect x="${ix+2.5}" y="${iy+2}" width="7" height="8" rx="1" fill="${t==="y"?"#f7b500":"#e11d48"}"/>`});
+    if(SUBO[id]!=null)o+=box(8,-9,23,"#10241f")+txt(19.5,0,"↓"+SUBO[id]+"'",8,"#ff8b8b");
+    return o+"</g></g>";
+  };
+  const place=(t,top)=>{
+    const rows=kplace(t),R=rows.length;let o="";
+    rows.forEach((row,ri)=>{
+      const yy=48+(R>1?ri/(R-1):0)*302,y=top?yy:H-yy,n=row.length;
+      row.forEach((p,i)=>{let x=12+(i+.5)/n*376;if(top)x=W-x;o+=mk(p,x,y,top,ri===0,n>=5?1.2:1.35)});
+    });
+    return o;
+  };
+  g+=place(a,true)+place(h,false);
+  return `<svg class="kpit" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-width:720px;margin:0 auto;border-radius:14px">${g}</svg>`;
+};
+</script>
 </body>
 </html>
