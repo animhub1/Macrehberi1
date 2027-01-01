@@ -1580,8 +1580,10 @@ const LGI={SL:203,L1:204,TK:206,PL:39,LL:140,SA:135,BL:78,F1:61,UCL:2,EL:3,ECL:8
 const LGL={};
 const lgl=k=>{const f=typeof LGF!=="undefined"&&LGF[k],u=LGL[k]||(LGI[k]?"https://media.api-sports.io/football/leagues/"+LGI[k]+".png":f?"https://images.fotmob.com/image_resources/logo/leaguelogo/"+f.id+".png":"");return `<span class="ll">${LGA[k]||""}${u?`<img src="${u}" alt="" referrerpolicy="no-referrer" data-rm="1" data-fb="${lgCodes(f||{})}" onerror="lgLgErr(this)">`:(()=>{const cd=lgCodes(f||{}).split(",").filter(Boolean);return cd.length?`<img class="flg" src="${flagUrl(cd[0])}" alt="" referrerpolicy="no-referrer" data-rm="1" data-fb="${cd.slice(1).join(",")}" onerror="lgLgErr(this)">`:""})()}</span>`}
 const byN=n=>CH.find(c=>c.n===n);
+/* kaynak 3 dakikadan fazla geride kalırsa başlama saatinden hesaplanan dakikayı göster */
+function liveMin(x,e){const el=+x.el;let t=null;if(x.st==="1H"&&e<=60)t=Math.min(45,Math.floor(e));else if(x.st==="2H"&&e<=130)t=Math.min(90,Math.floor(e-17));return t!=null&&t-el>3?t:x.el}
 function stat(m,now){const e=(now-m.ko)/6e4;const x=FX[m.id]&&(now-m.ko<9e6||/^(FT|AET|PEN|PST|CANC|SUSP|ABD|AWD|WO)$/.test(FX[m.id].st))?FX[m.id]:null;
- if(x){if(["1H","2H","ET","BT","P","LIVE","INT"].includes(x.st))return{k:"live",l:x.el!=null?x.el+"'":(e>0?(e<=45?Math.max(1,Math.floor(e)):e<=60?45:Math.min(90,Math.floor(e-15)))+"'":"")};if(x.st==="HT")return{k:"live",l:"DA"};if(["FT","AET","PEN"].includes(x.st))return{k:"end",l:"MS"};if(["PST","CANC","SUSP","ABD","AWD","WO"].includes(x.st))return{k:"end",l:"ERT"};if((x.st==="NS"||x.st==="TBD")&&e<5)return{k:"up",e}}
+ if(x){if(["1H","2H","ET","BT","P","LIVE","INT"].includes(x.st))return{k:"live",l:x.el!=null?liveMin(x,e)+"'":(e>0?(e<=45?Math.max(1,Math.floor(e)):e<=60?45:Math.min(90,Math.floor(e-15)))+"'":"")};if(x.st==="HT")return{k:"live",l:"DA"};if(["FT","AET","PEN"].includes(x.st))return{k:"end",l:"MS"};if(["PST","CANC","SUSP","ABD","AWD","WO"].includes(x.st))return{k:"end",l:"ERT"};if((x.st==="NS"||x.st==="TBD")&&e<5)return{k:"up",e}}
  if(e<0)return{k:"up",e};
  if(e<=45)return{k:"live",l:Math.floor(e)+"'"};if(e<=60)return{k:"live",l:"DA"};
  if(e<=105)return{k:"live",l:Math.min(90,Math.floor(e-15))+"'"};return{k:"end",l:"MS"}}
@@ -1646,7 +1648,8 @@ function applyFx(d,list){let n=0;
   TL[m.h]=rev?f.al:f.hl;TL[m.a]=rev?f.hl:f.al;
   m.fid=f.fid;m.lid=f.lid;m.sn=f.sn;m.hi=rev?f.ai:f.hi;m.ai=rev?f.hi:f.ai;TNAME[m.hi]=m.h;TNAME[m.ai]=m.a;
   FX[m.id]={st:f.st,el:f.el};
-  if(f.st!=="NS"&&f.st!=="TBD"&&f.gh!=null)m.s=rev?[f.ga,f.gh]:[f.gh,f.ga]});
+  if(f.st!=="NS"&&f.st!=="TBD"&&f.gh!=null)m.s=rev?[f.ga,f.gh]:[f.gh,f.ga];
+  liveApply(m)});
  M.sort((x,y)=>x.ko-y.ko);return n}
 const Q={cap:90,used:0,blocked:false,day:""};
 const utcDay=()=>new Date().toISOString().slice(0,10);
@@ -1664,7 +1667,7 @@ const qMsg=()=>"Günlük API istek limiti doldu ("+(API.keys.length>1?API.keys.l
 const qBanner=()=>qOpen()?"":`<div class="warn">⚠ ${esc(qMsg())}</div>`;
 
 /* ===== FotMob proxy katmanı: FotMob verisini uygulamanın beklediği (API-Football) biçime çevirir ===== */
-async function fmJ(q){const r=await fetch(FM.url+"/?"+q);if(!r.ok)throw new Error("Proxy hatası "+r.status);const j=await r.json();if(j&&j.error)throw new Error(j.error);return j}
+async function fmJ(q){const r=await fetch(FM.url+"/?"+q+"&_="+Math.floor(Date.now()/15e3),{cache:"no-store"});if(!r.ok)throw new Error("Proxy hatası "+r.status);const j=await r.json();if(j&&j.error)throw new Error(j.error);return j}
 const FMLG=[["SL","TUR",/s[üu]per lig/i],["L1","TUR",/^(trendyol )?1\. ?lig/i],["TK","TUR",/(t[üu]rkiye|turkish|ziraat).*(kupas|cup)|^turkish cup/i],["PL","ENG",/^premier league$/i],["LL","ESP",/^la ?liga$/i],["SA","ITA",/^serie a$/i],["BL","GER",/^bundesliga$/i],["F1","FRA",/^ligue 1$/i],["UCL","INT",/^(uefa )?champions league$/i],["EL","INT",/^(uefa )?europa league$/i],["ECL","INT",/^(uefa )?conference league$/i]];
 const fmLg=l=>{const n=String(l.name||"").trim(),c=l.ccode;for(const[k,cc,re]of FMLG)if(re.test(n)&&(!c||c===cc||cc==="INT"&&/^(INT|EUR)/.test(c)))return k;const id=+l.id;if(id&&typeof LGF!=="undefined")for(const k in LGF)if(LGF[k].id===id)return k;return null};
 const CCN={TUR:"Türkiye",ENG:"İngiltere",ESP:"İspanya",ITA:"İtalya",GER:"Almanya",FRA:"Fransa",NED:"Hollanda",POR:"Portekiz",BEL:"Belçika",SCO:"İskoçya",INT:"Uluslararası",INTL:"Uluslararası",USA:"ABD",BRA:"Brezilya",ARG:"Arjantin",SAU:"Suudi Arabistan",RUS:"Rusya",UKR:"Ukrayna",GRE:"Yunanistan",AUT:"Avusturya",SUI:"İsviçre",DEN:"Danimarka",NOR:"Norveç",SWE:"İsveç",MEX:"Meksika",JPN:"Japonya"};
@@ -1735,7 +1738,14 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  if(t.dataset.fpt){FMPT=t.dataset.fpt}else if(t.dataset.fpm){FMPM=t.dataset.fpm}else if(t.dataset.fmp){FMP=t.dataset.fmp;FMSI=-1}else if(t.dataset.fmt){FMTM=t.dataset.fmt;FMSI=-1}else if(t.dataset.sk!=null)FMSI=+t.dataset.sk;else{const n=fmShotsF().length||1;FMSI=((FMSI+ +t.dataset.skn)%n+n)%n}
  el.innerHTML=fmStatsInner()});
 const FMC={},LVEV={};
-async function fmMatch(fid,ttl){const c=FMC[fid];if(c&&(c.p||Date.now()-c.t<ttl))return c.p?c.p:c.j;const p=fmJ("matchId="+fid).then(j=>{FMC[fid]={t:Date.now(),j};return j},e=>{delete FMC[fid];throw e});FMC[fid]={t:Date.now(),p};return p}
+/* maç detayındaki skor ve dakika, maç listesinden daha günceldir */
+const LIVE={};
+function liveApply(m){const v=LIVE[m.fid];if(!v||(v.st!=="FT"&&Date.now()-v.t>12e4))return;
+ FX[m.id]={st:v.st,el:v.el};if(v.h!=null&&v.a!=null)m.s=m.rev?[v.a,v.h]:[v.h,v.a]}
+function liveSave(fid,j){const h=j&&j.header,s=h&&h.status,t=h&&h.teams;if(!s||!s.started||s.cancelled||!t)return;
+ const z=fmSt(s);LIVE[fid]={t:Date.now(),st:z.st,el:z.el,h:t[0]&&t[0].score,a:t[1]&&t[1].score};
+ M.filter(m=>String(m.fid)===String(fid)).forEach(liveApply)}
+async function fmMatch(fid,ttl){if(LIVE[fid]&&LIVE[fid].st!=="FT")ttl=Math.min(ttl,15e3);const c=FMC[fid];if(c&&(c.p||Date.now()-c.t<ttl))return c.p?c.p:c.j;const p=fmJ("matchId="+fid).then(j=>{FMC[fid]={t:Date.now(),j};liveSave(fid,j);return j},e=>{delete FMC[fid];throw e});FMC[fid]={t:Date.now(),p};return p}
 const fmN=v=>{const n=parseFloat(String(v==null?"":v).replace(/[^\d.\-]/g,""));return isNaN(n)?null:n};
 function fmEvents(j){const h=+(j.general&&j.general.homeTeam&&j.general.homeTeam.id),a=+(j.general&&j.general.awayTeam&&j.general.awayTeam.id),ev=(j.content&&j.content.matchFacts&&j.content.matchFacts.events&&j.content.matchFacts.events.events)||[],o=[];
  ev.forEach(e=>{const team={id:e.isHome?h:a},time={elapsed:e.time||0,extra:e.overloadTime||null},t=e.type,p={id:e.player&&e.player.id,name:(e.player&&e.player.name)||e.nameStr||""};
@@ -2099,7 +2109,7 @@ function mScorers(m){const d=DD[m.id+"|ev"];
  if(!d){if(m.fid&&API.key)setTimeout(()=>{if(!DD[m.id+"|ev"])loadTab(m,"ev")},0);return""}
  const r=d.r;if(!Array.isArray(r))return"";
  const side=h=>{const mp=new Map();
-  r.filter(e=>e.type==="Goal"&&e.detail!=="Missed Penalty"&&e.player&&e.player.name&&(!!e.team&&e.team.id===m.hi)===h).forEach(e=>{
+  r.filter(e=>e.type==="Goal"&&e.detail!=="Missed Penalty"&&e.player&&e.player.name&&!/^<|\bTBD\b/i.test(e.player.name)&&(!!e.team&&e.team.id===m.hi)===h).forEach(e=>{
    const k=e.player.id||e.player.name;let o=mp.get(k);if(!o){o={id:e.player.id,n:e.player.name,t:[]};mp.set(k,o)}
    o.t.push(e.time.elapsed+"'"+(e.time.extra?"+"+e.time.extra:"")+(e.detail==="Penalty"?" (P)":e.detail==="Own Goal"?" (KK)":""))});
   return[...mp.values()].map(o=>`<div class="mhg"${o.id?` data-pid="${o.id}"`:""}>${pPhoto(o.id,o.n,"mp")}<span>${esc(o.n)} <b>${o.t.join(", ")}</b></span></div>`).join("")};
@@ -3257,6 +3267,34 @@ function plRender(v){const j=PL.d,top=v.scrollTop,tcs=j.primaryTeam&&j.primaryTe
   if(pl){pl.remove();try{if(typeof PLID!=="undefined")PLID=null}catch(x){}}
   close();
  },true);
+})();
+</script>
+<style>
+#mini{position:fixed;left:8px;right:8px;z-index:4;max-width:640px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);font:700 13px inherit;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s}
+#mini.on{opacity:1;visibility:visible;transform:none}
+#mini .t{display:flex;align-items:center;gap:7px;min-width:0}
+#mini .t:last-child{flex-direction:row-reverse}
+#mini .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mini .t i{flex:none;width:22px;height:22px;display:grid;place-items:center;overflow:hidden;font-style:normal;font-size:9px}
+#mini .t i>*{width:22px!important;height:22px!important;margin:0!important;object-fit:contain}
+#mini .s{text-align:center;font-size:18px;line-height:1.1}
+#mini small{display:block;font-size:10px;color:var(--mut)}
+</style>
+<script>
+(function(){
+ var bar=document.createElement('button');bar.id='mini';bar.type='button';bar.setAttribute('aria-label','Başa dön');document.body.appendChild(bar);
+ bar.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+ var last='';
+ function team(el){var c=el.firstElementChild,n=[].filter.call(el.childNodes,function(x){return x.nodeType===3}).map(function(x){return x.textContent}).join('').trim();
+  var t=document.createElement('div');t.className='t';t.innerHTML='<i></i><span></span>';if(c)t.firstChild.appendChild(c.cloneNode(true));t.lastChild.textContent=n;return t.outerHTML}
+ function upd(){
+  var big=document.querySelector('#mhead .big'),hd=document.querySelector('header'),top=hd?hd.getBoundingClientRect().bottom:0;
+  if(!big||!big.offsetParent||big.getBoundingClientRect().bottom>top){bar.classList.remove('on');return}
+  var k=big.children,sc=k[1].querySelector('.sc'),st=k[1].querySelector('small')||k[1].children[1];
+  var h=team(k[0])+'<div class="s">'+(sc?sc.textContent:'')+'<small>'+(st?st.textContent:'')+'</small></div>'+team(k[2]);
+  if(h!==last){last=h;bar.innerHTML=h}
+  bar.style.top=(Math.max(top,0)+6)+'px';bar.classList.add('on')}
+ addEventListener('scroll',upd,{passive:true,capture:true});setInterval(upd,1000);
 })();
 </script>
 </body>
